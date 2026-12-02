@@ -24,3 +24,8 @@
     type = number
     default = 2
  }
+ variable "subnet_ids" {
+  description = "Lista de IDs de subredes en distintas AZs dentro de la VPC"
+  type        = list(string)
+  default     = ["subnet-02fffae3f46edc443", "subnet-0334b4b749baf2bbb","subnet-0539565640ea6bde7", "subnet-043e4b60a0784fd7d","subnet-0e97298da2a7881f9"]
+}
