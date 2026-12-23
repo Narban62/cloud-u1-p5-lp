@@ -7,7 +7,7 @@ provider "aws" {
 resource "aws_security_group" "mi-sg-rds" {
  name        = "mi-security-group-rds"
  description = "Security Group PostgreSQL"
- vpc_id      = "vpc-00344cfd6c2e4f068"
+ vpc_id      = "vpc-0673757195f6aa17c"
  tags = {
    Name = "SG-RDS"
  }
@@ -26,9 +26,10 @@ resource "aws_vpc_security_group_ingress_rule" "postgresql" {
 resource "aws_db_subnet_group" "mi-subnet-group" {
  name = "mi-subnet-group-rds"
  subnet_ids = [
-   "subnet-09c5fe9f4fcdabdae",
-   "subnet-0539565640ea6bde7",
-   "subnet-0334b4b749baf2bbb"
+   "subnet-0a141960e8971f697",
+   "subnet-02d0bd8fa03bcb1de",
+   "subnet-0c8c39fab4e9f13fb",
+   "subnet-047d14140f96105a1"
  ]
  tags = {
    Name = "Mi-Subnet-Group-RDS"
@@ -68,4 +69,9 @@ aws_security_group.mi-sg-rds.id
  tags = {
    Name = "Mi-Cluster-PostgreSQL"
  }
+
 }
+resource "aws_db_cluster_snapshot" "mi-backup"{
+ db_cluster_identifier = aws_rds_cluster.mi-cluster.id
+ db_cluster_snapshot_identifier = "mi-backup-cluster-terraform-22-12-20226"
+ }
